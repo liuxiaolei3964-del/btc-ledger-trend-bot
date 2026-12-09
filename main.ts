@@ -2,12 +2,12 @@
 //
 // Strategy (per asset, independent; ETH, SOL, RAY vs BTC on 15-minute candles):
 //   - Trend filter: EMA(6) vs EMA(24) on closes (1.5h vs 6h). Only buy when the
-//     fast EMA is above the slow EMA AND the 8-candle (2h) return is above +1.2%
+//     fast EMA is above the slow EMA AND the 8-candle (2h) return is above +2.0%
 //     (momentum confirmation, cuts whipsaws). One position per asset, 30% of total
 //     holdings, so at most 90% is ever invested and a single bad trade cannot
 //     sink the ledger.
 //   - Exit fast: sell 100% when the fast EMA crosses back below the slow EMA,
-//     OR the close falls 2.5% below the highest close since entry (trailing stop),
+//     OR the close falls 4% below the highest close since entry (trailing stop),
 //     OR a single candle closes down more than 2% from its open (sharp reversal).
 //   - Cooldown: after a sell, no re-buy of that asset for 8 candles (2h).
 //   - Otherwise flat in BTC. No shorting exists in this market; staying in BTC
@@ -27,10 +27,10 @@ const STEP_MS = 15 * 60_000;
 const EMA_FAST = 6;
 const EMA_SLOW = 24;
 const MOM_PERIOD = 8; // candles for the momentum check (2h)
-const MOM_MIN = 0.012; // +1.2% over MOM_PERIOD to confirm an uptrend
+const MOM_MIN = 0.020; // +2.0% over MOM_PERIOD to confirm an uptrend
 const BUY_PCT = 30;
 const SELL_PCT = 100;
-const TRAIL_STOP = 0.025; // sell when close is 2.5% below the peak since entry
+const TRAIL_STOP = 0.04; // sell when close is 4% below the peak since entry
 const TAKE_PROFIT = 0; // disabled: the trailing stop already protects profits
 const SHARP_DROP = 0.02; // sell when a candle closes 2% below its open
 const COOLDOWN_STEPS = 8; // no re-buy for 8 candles after a sell
